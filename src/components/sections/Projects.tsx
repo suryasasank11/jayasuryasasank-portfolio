@@ -1,0 +1,102 @@
+import { ArrowUpRight, Github } from "lucide-react";
+import Section from "@/components/ui/Section";
+import Reveal from "@/components/ui/Reveal";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import { projects } from "@/data/projects";
+
+const spanClass: Record<number, string> = {
+  3: "lg:col-span-3",
+  4: "lg:col-span-4",
+  5: "lg:col-span-5",
+  7: "lg:col-span-7",
+  12: "lg:col-span-12",
+};
+
+export default function Projects() {
+  return (
+    <Section
+      id="projects"
+      eyebrow="~/projects $ ls --featured"
+      title={
+        <>
+          Projects that <span className="grad-text">do real work</span>
+        </>
+      }
+      sub="End-to-end systems — bronze ingestion to dashboards, research code to deployed apps."
+    >
+      <div className="grid grid-cols-1 gap-[18px] lg:grid-cols-12">
+        {projects.map((project, i) => (
+          <Reveal key={project.title} delay={(i % 3) * 0.08} className={spanClass[project.span]}>
+            <SpotlightCard className="anim-border group flex h-full flex-col p-0 transition hover:-translate-y-[5px]">
+              {project.featured && (
+                <span className="absolute left-4 top-4 z-[2] rounded-full border border-white/25 bg-black/30 px-[11px] py-[5px] font-mono text-[10.5px] uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                  ★ Flagship
+                </span>
+              )}
+              <div
+                className="relative grid h-[190px] place-items-center overflow-hidden border-b border-edge"
+                style={{ background: project.gradient }}
+              >
+                <div
+                  className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)",
+                    backgroundSize: "28px 28px",
+                    maskImage: "radial-gradient(circle at 50% 0%, #000, transparent 80%)",
+                  }}
+                />
+                <span
+                  className="font-display relative z-[1] text-[42px] font-bold text-white/90"
+                  style={{ textShadow: "0 4px 30px rgba(0,0,0,.4)" }}
+                >
+                  {project.glyph}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-7 pt-[26px]">
+                <h3 className="font-display mb-2 text-[21px] font-semibold tracking-[-0.01em]">
+                  {project.title}
+                </h3>
+                <p className="mb-[18px] flex-1 text-[14.5px] text-mute">{project.description}</p>
+                <div className="mb-5 flex flex-wrap gap-[7px]">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-[7px] border border-edge bg-surface px-2.5 py-1 font-mono text-[11.5px] text-mute"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-2.5">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-hover
+                      className="inline-flex items-center gap-[7px] rounded-full border border-edge-hi px-4 py-[9px] text-[13.5px] font-medium text-mute transition hover:border-indi hover:bg-surface-2 hover:text-ink"
+                    >
+                      <Github size={14} /> GitHub
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-hover
+                      className="inline-flex items-center gap-[7px] rounded-full border border-edge-hi px-4 py-[9px] text-[13.5px] font-medium text-mute transition hover:border-indi hover:bg-surface-2 hover:text-ink"
+                    >
+                      <ArrowUpRight size={14} /> Live demo
+                    </a>
+                  )}
+                </div>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
