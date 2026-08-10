@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
@@ -10,21 +10,35 @@ import { toast } from "@/components/ui/Toast";
 import { site } from "@/data/site";
 
 export default function Contact() {
+  const [sending, setSending] = useState(false);
+
   function copyEmail() {
     navigator.clipboard.writeText(site.email).then(() => toast("✓ email copied to clipboard"));
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
     const name = String(data.get("name") ?? "");
     const email = String(data.get("email") ?? "");
     const message = String(data.get("message") ?? "");
-    const subject = encodeURIComponent(`Portfolio contact — ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    toast("✓ opening your mail client…");
+
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error("request failed");
+      toast("✓ message sent — I'll get back to you soon");
+      form.reset();
+    } catch {
+      toast("✗ couldn't send — email me directly instead");
+    } finally {
+      setSending(false);
+    }
   }
 
   const rows = [
@@ -104,7 +118,7 @@ export default function Contact() {
                 name="name"
                 type="text"
                 required
-                placeholder="Ada Lovelace"
+                placeholder="Your name"
                 className="rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <label htmlFor="cf-email" className="-mb-2 font-mono text-[12.5px] text-faint">
@@ -115,7 +129,7 @@ export default function Contact() {
                 name="email"
                 type="email"
                 required
-                placeholder="ada@analytical.engine"
+                placeholder="you@example.com"
                 className="rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <label htmlFor="cf-msg" className="-mb-2 font-mono text-[12.5px] text-faint">
@@ -126,16 +140,17 @@ export default function Contact() {
                 name="message"
                 rows={5}
                 required
-                placeholder="Tell me about the role or the problem you're solving…"
+                placeholder="Your message"
                 className="resize-y rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <Magnetic className="mt-1">
                 <button
                   type="submit"
                   data-hover
-                  className="btn-primary font-display inline-flex w-full items-center justify-center gap-2 rounded-full px-[26px] py-[13px] text-[15px] font-semibold"
+                  disabled={sending}
+                  className="btn-primary font-display inline-flex w-full items-center justify-center gap-2 rounded-full px-[26px] py-[13px] text-[15px] font-semibold disabled:opacity-60"
                 >
-                  Send message <Send size={17} />
+                  {sending ? "Sending…" : "Send message"} <Send size={17} />
                 </button>
               </Magnetic>
             </form>

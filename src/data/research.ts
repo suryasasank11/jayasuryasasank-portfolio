@@ -5,6 +5,6 @@ export const research = {
   publisher: "IEEE",
   year: "2025",
   abstract:
-    "Proposes a real-time recognition pipeline combining <b>YOLOv11 detection</b> with <b>Bi-Directional LSTMs</b> to interpret the actions of speech-impaired individuals — bridging a communication gap with deep learning that works outside the lab.",
+    "Proposes a real-time recognition pipeline combining <b>YOLOv11 detection</b> with <b>Bi-Directional LSTMs</b> to interpret the actions of speech-impaired individuals, bridging a communication gap with deep learning that works outside the lab.",
   link: "https://ieeexplore.ieee.org/document/11076386",
 };
