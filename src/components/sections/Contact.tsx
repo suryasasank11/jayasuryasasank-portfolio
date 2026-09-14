@@ -133,7 +133,7 @@ export default function Contact() {
                 name="name"
                 type="text"
                 required
-                placeholder="Ada Lovelace"
+                placeholder="Your Name"
                 className="rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <label htmlFor="cf-email" className="-mb-2 font-mono text-[12.5px] text-faint">
@@ -144,7 +144,7 @@ export default function Contact() {
                 name="email"
                 type="email"
                 required
-                placeholder="ada@analytical.engine"
+                placeholder="your-email@domain.com"
                 className="rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <label htmlFor="cf-msg" className="-mb-2 font-mono text-[12.5px] text-faint">
