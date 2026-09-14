@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
 import SpotlightCard from "@/components/ui/SpotlightCard";
@@ -10,34 +10,40 @@ import { toast } from "@/components/ui/Toast";
 import { site } from "@/data/site";
 
 export default function Contact() {
-  const [sending, setSending] = useState(false);
-
   function copyEmail() {
     navigator.clipboard.writeText(site.email).then(() => toast("✓ email copied to clipboard"));
   }
 
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "sending") return;
     const form = e.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get("name") ?? "");
-    const email = String(data.get("email") ?? "");
-    const message = String(data.get("message") ?? "");
-
-    setSending(true);
+    setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          message: String(data.get("message") ?? ""),
+          company: String(data.get("company") ?? ""), // honeypot
+        }),
       });
-      if (!res.ok) throw new Error("request failed");
-      toast("✓ message sent — I'll get back to you soon");
+      const json: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error ?? "Something went wrong.");
+      }
+      setStatus("sent");
       form.reset();
-    } catch {
-      toast("✗ couldn't send — email me directly instead");
-    } finally {
-      setSending(false);
+      toast("✓ message sent — I'll get back to you soon");
+      setTimeout(() => setStatus("idle"), 4000);
+    } catch (err) {
+      setStatus("idle");
+      toast(err instanceof Error ? `✗ ${err.message}` : "✗ something went wrong");
     }
   }
 
@@ -110,6 +116,15 @@ export default function Contact() {
         <Reveal delay={0.1}>
           <SpotlightCard className="h-full">
             <form onSubmit={onSubmit} className="flex h-full flex-col gap-[15px] p-[34px]">
+              {/* honeypot — hidden from humans, catches naive bots */}
+              <input
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
               <label htmlFor="cf-name" className="-mb-2 font-mono text-[12.5px] text-faint">
                 NAME
               </label>
@@ -118,7 +133,7 @@ export default function Contact() {
                 name="name"
                 type="text"
                 required
-                placeholder="Your name"
+                placeholder="Ada Lovelace"
                 className="rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <label htmlFor="cf-email" className="-mb-2 font-mono text-[12.5px] text-faint">
@@ -129,7 +144,7 @@ export default function Contact() {
                 name="email"
                 type="email"
                 required
-                placeholder="you@example.com"
+                placeholder="ada@analytical.engine"
                 className="rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <label htmlFor="cf-msg" className="-mb-2 font-mono text-[12.5px] text-faint">
@@ -140,17 +155,31 @@ export default function Contact() {
                 name="message"
                 rows={5}
                 required
-                placeholder="Your message"
+                placeholder="Tell me about the role or the problem you're solving…"
                 className="resize-y rounded-xl border border-edge bg-surface px-4 py-[13px] text-[14.5px] text-ink outline-none transition placeholder:text-faint focus:border-indi"
               />
               <Magnetic className="mt-1">
                 <button
                   type="submit"
                   data-hover
-                  disabled={sending}
-                  className="btn-primary font-display inline-flex w-full items-center justify-center gap-2 rounded-full px-[26px] py-[13px] text-[15px] font-semibold disabled:opacity-60"
+                  disabled={status === "sending"}
+                  className="btn-primary font-display inline-flex w-full items-center justify-center gap-2 rounded-full px-[26px] py-[13px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  {sending ? "Sending…" : "Send message"} <Send size={17} />
+                  {status === "sending" && (
+                    <>
+                      Sending… <Loader2 size={17} className="animate-spin" />
+                    </>
+                  )}
+                  {status === "sent" && (
+                    <>
+                      Sent <CheckCircle2 size={17} />
+                    </>
+                  )}
+                  {status === "idle" && (
+                    <>
+                      Send message <Send size={17} />
+                    </>
+                  )}
                 </button>
               </Magnetic>
             </form>
