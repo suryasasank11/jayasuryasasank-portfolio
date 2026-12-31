@@ -2,16 +2,16 @@ export const resumes = [
   {
     role: "Software Engineer",
     file: "/resumes/Jaya_Tumuluri_Software_Engineer.pdf",
-    leads: "Leads with ValuEye, the Verity API and Harbor's resumable workflow.",
+    leads: "Full-stack development, mobile applications, API design and software reliability.",
   },
   {
     role: "AI Engineer",
     file: "/resumes/Jaya_Tumuluri_AI_Engineer.pdf",
-    leads: "Leads with Verity's retrieval evaluation, Harbor and the ToS analyzer.",
+    leads: "Retrieval-augmented generation, agentic workflows, model integration and evaluation.",
   },
   {
     role: "Data Engineer",
     file: "/resumes/Jaya_Tumuluri_Data_Engineer.pdf",
-    leads: "Leads with Snowflake work at Accenture and the Pulse pipeline.",
+    leads: "Data pipelines, ETL/ELT, warehouse architecture, orchestration and data quality.",
   },
 ] as const;

@@ -11,7 +11,7 @@ export default function Resumes() {
       id="resumes"
       eyebrow="~/resumes $ ls *.pdf"
       title={<>One background, <span className="grad-text">three resumes</span></>}
-      sub="Each is one page and ordered for the role you're hiring for. Updated December 2026."
+      sub="Download my resume tailored to your engineering requirements."
     >
       <div className="grid gap-[18px] md:grid-cols-3">
         {resumes.map((r, i) => (

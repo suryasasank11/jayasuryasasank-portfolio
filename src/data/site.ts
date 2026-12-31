@@ -6,7 +6,7 @@ export const site = {
   logoMark: { lead: "JS", accent: "T" },
   headline: "Software, AI & Data Engineering",
   url: "https://jayasuryasasank-portfolio.vercel.app",
-  portrait: "/images/portrait.jpg",
+  portrait: "/images/portrait.jpeg",
   subheading:
     "I build applications, data pipelines and AI systems with a focus on reliability. I enjoy investigating difficult problems, testing how systems behave when they fail, and using evidence to decide what to improve next.",
   availability: "Open to full-time engineering opportunities across the U.S.",
