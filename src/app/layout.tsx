@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import Backdrop from "@/components/backdrop/Backdrop";
 import Cursor from "@/components/backdrop/Cursor";
 import Navbar from "@/components/nav/Navbar";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Toast />
           <Konami />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
