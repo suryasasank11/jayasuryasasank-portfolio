@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import Image from "next/image";
 import { site } from "@/data/site";
 import Reveal from "@/components/ui/Reveal";
 import Magnetic from "@/components/ui/Magnetic";
@@ -29,7 +30,7 @@ export default function Hero() {
 
           <Reveal delay={0.14}>
             <p className="mb-5 min-h-[1.7em] font-mono text-[clamp(14px,1.8vw,17px)] text-mute">
-              MS CS Candidate · <TypingText words={site.typedRoles} />
+              {site.headline} · <TypingText words={site.typedRoles} />
             </p>
           </Reveal>
 
@@ -62,17 +63,16 @@ export default function Hero() {
                   data-hover
                   className="btn-primary font-display inline-flex items-center gap-2 rounded-full px-[26px] py-[13px] text-[15px] font-semibold max-sm:w-full max-sm:justify-center"
                 >
-                  <ArrowUpRight size={17} /> View Projects
+                  <ArrowUpRight size={17} /> Explore my work
                 </a>
               </Magnetic>
               <Magnetic>
                 <a
-                  href={site.resumeUrl}
-                  download
+                  href="#resumes"
                   data-hover
                   className="font-display inline-flex items-center gap-2 rounded-full border border-edge-hi bg-surface px-[26px] py-[13px] text-[15px] font-semibold transition hover:bg-surface-2 max-sm:w-full max-sm:justify-center"
                 >
-                  <Download size={17} /> Download Resume
+                  <FileText size={17} /> View resumes
                 </a>
               </Magnetic>
             </div>
@@ -103,7 +103,7 @@ export default function Hero() {
               <div className="ring ring-2" />
               <div className="ring ring-3" />
               <div
-                className="relative z-[2] grid h-[168px] w-[168px] place-items-center rounded-full border border-edge-hi backdrop-blur-sm"
+                className="relative z-[2] h-[168px] w-[168px] overflow-hidden rounded-full border border-edge-hi"
                 style={{
                   background:
                     "linear-gradient(140deg, rgba(95,109,255,.18), rgba(45,212,191,.12))",
@@ -111,7 +111,15 @@ export default function Hero() {
                     "0 0 70px -12px var(--glow-indi), inset 0 0 40px -18px var(--glow-teal)",
                 }}
               >
-                <span className="grad-text font-display text-[46px] font-bold">{site.initials}</span>
+                <Image
+                  src={site.portrait}
+                  alt="Portrait of Jaya Surya Sasank Tumuluri"
+                  width={168}
+                  height={168}
+                  priority
+                  sizes="168px"
+                  className="h-full w-full rounded-full object-cover object-top"
+                />
               </div>
             </div>
             {site.floatingBadges.map((b) => (

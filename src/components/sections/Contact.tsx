@@ -62,7 +62,7 @@ export default function Contact() {
           Let&apos;s build <span className="grad-text">something together</span>
         </>
       }
-      sub="Open to Data Engineering, AI/ML, and Software Engineering internship conversations."
+      sub="Open to full-time Software, AI and Data Engineering roles across the U.S. Email is the quickest way to reach me."
     >
       <div className="grid grid-cols-2 items-stretch gap-[18px] max-lg:grid-cols-1">
         <Reveal>

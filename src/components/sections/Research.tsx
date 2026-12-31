@@ -46,6 +46,14 @@ export default function Research() {
               className="mb-[26px] max-w-[640px] border-l-2 border-indi pl-[18px] text-[15px] text-mute [&_b]:font-medium [&_b]:text-ink"
               dangerouslySetInnerHTML={{ __html: research.abstract }}
             />
+            <dl className="mb-7 flex flex-wrap gap-x-10 gap-y-4">
+              {research.results.map((r) => (
+                <div key={r.label}>
+                  <dt className="font-display text-[30px] font-bold leading-none tracking-[-0.02em]">{r.value}</dt>
+                  <dd className="mt-1 text-[14px] text-mute">{r.label} · {r.detail}</dd>
+                </div>
+              ))}
+            </dl>
             <Magnetic>
               <a
                 href={research.link}

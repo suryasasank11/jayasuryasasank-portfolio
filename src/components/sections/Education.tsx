@@ -8,7 +8,7 @@ export default function Education() {
       id="education"
       eyebrow="~/education $ cat degrees.log"
       title="Education"
-      sub="A foundation built across two continents — and a 3.875 GPA deep into graduate research."
+      sub="The academic track record behind the work — two CS degrees across two continents, 3.90 graduate GPA."
     >
       <Timeline entries={education} />
     </Section>

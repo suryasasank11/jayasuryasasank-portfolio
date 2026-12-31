@@ -22,7 +22,7 @@ export default function About() {
           <span className="grad-text">Production-grade pipelines.</span>
         </>
       }
-      sub="MS CS candidate combining data-engineering pipelines with applied ML/AI research — a published researcher with hands-on production data experience."
+      sub="I build data-engineering pipelines and the applied ML/AI that runs on top of them — raw events to models whose output holds up in production. Published researcher, shipping engineer."
     >
       <div className="grid grid-cols-1 gap-[18px] lg:grid-cols-12">
         {aboutCards.map((card, i) => (

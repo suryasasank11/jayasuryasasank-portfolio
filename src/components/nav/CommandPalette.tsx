@@ -25,7 +25,7 @@ export default function CommandPalette() {
         label: `Go to ${n}`,
         k: "§",
         run: () => {
-          window.location.hash = `#${n.toLowerCase()}`;
+          window.location.href = `/#${n.toLowerCase()}`;
         },
       })),
       {

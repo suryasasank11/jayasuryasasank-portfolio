@@ -10,11 +10,19 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 ```
 
-## Make it yours (3 steps)
+## Pages
 
-1. **Resume** — replace `public/resume.pdf` with your real resume. All download buttons already point to it.
-2. **Links** — in `src/data/projects.ts` and `src/data/certifications.ts`, swap the placeholder `github`/`link` values for real repo and credential URLs.
-3. **Deploy** — push to GitHub and import into Vercel. Zero config needed.
+- `/` — the animated single page: hero, measured results, about, experience, projects (with filters), research, skills, resumes, certifications, education, contact.
+- `/projects/<slug>` — one case study per project, built from `src/data/projects/*.ts`. Each block type (text, points, flow, bars, table, shots, compare) is rendered by `src/components/case-study/BlockView.tsx`.
+
+Fonts are self-hosted in `src/fonts` (licenses alongside), so builds don't need a font CDN.
+
+## Make it yours
+
+1. **Resumes** — the three PDFs live in `public/resumes`. `/resume.pdf` is a copy of the AI Engineer one, kept so old links work.
+2. **Credential links** — add a `url` to an entry in `src/data/certifications.ts` and a button appears; without one, nothing is rendered.
+3. **Portrait** — replace `public/images/portrait.jpg`.
+4. **Deploy** — push to GitHub and import into Vercel. Zero config needed.
 
 ## Architecture: everything is data
 

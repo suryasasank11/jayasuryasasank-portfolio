@@ -16,7 +16,7 @@ export const education: TimelineEntry[] = [
     subtitle: "Master of Science, Computer Science",
     initials: "VCU",
     color: "linear-gradient(135deg,#f5b301,#1d1d1d)",
-    gpa: "GPA 3.875 / 4.0",
+    gpa: "GPA 3.90 / 4.0",
     points: [
       "Graduate coursework in machine learning, graph neural networks, and data systems",
       "Research: empirical analysis of over-smoothing in deep GNNs (GCN · SGC · PairNorm · DropEdge)",

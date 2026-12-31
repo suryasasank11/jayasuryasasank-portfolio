@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "./ThemeToggle";
@@ -42,10 +43,10 @@ export default function Navbar() {
         className="fixed left-1/2 top-4 z-[100] flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-edge px-2 py-1.5 backdrop-blur-xl backdrop-saturate-150"
         style={{ background: "var(--pill)", boxShadow: "0 10px 38px -14px rgba(0,0,0,.6)" }}
       >
-        <a href="#home" className="font-display px-3.5 py-1.5 text-[15px] font-bold tracking-tight" data-hover>
+        <Link href="/" className="font-display px-3.5 py-1.5 text-[15px] font-bold tracking-tight" data-hover>
           {site.logoMark.lead}
           <span className="text-teal">{site.logoMark.accent}</span>
-        </a>
+        </Link>
 
         <div className="flex gap-0.5 max-lg:hidden">
           {site.navLinks.map((label) => {
@@ -53,7 +54,7 @@ export default function Navbar() {
             return (
               <a
                 key={id}
-                href={`#${id}`}
+                href={`/#${id}`}
                 data-hover
                 className={cn(
                   "rounded-full px-3 py-2 text-[13.5px] font-medium text-mute transition hover:text-ink",
